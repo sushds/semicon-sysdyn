@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escalation Spiral — Semiconductor Choke-Points</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<script src="js/nav.js"></script>
+<script src="js/shared.js"></script>
+
+<div class="page">
+
+  <div class="page-header section">
+    <div class="page-header-left">
+      <div class="label" style="margin-bottom:8px;">Module 04 — Interactive Simulation</div>
+      <h1 class="page-title">Technology War Escalation Spiral</h1>
+      <p class="page-subtitle">R2 stock-and-flow simulation. The key structural insight: the US responds to China's capability with a perception lag, systematically producing overcorrection. No natural dampener exists — the only deflationary variable is diplomatic friction, which is itself endogenous to the system's tension level.</p>
+    </div>
+  </div>
+
+  <!-- PHASE INDICATOR -->
+  <div class="section">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;" id="phase-row">
+      <div class="stat-card" style="flex:1;">
+        <div class="stat-label">System phase</div>
+        <div class="stat-val" id="phase-label" style="font-size:14px;">—</div>
+      </div>
+      <div class="stat-card" style="flex:1;">
+        <div class="stat-label">China capability yr 15</div>
+        <div class="stat-val" id="c-final">—</div>
+        <div class="stat-sub">index (0–100)</div>
+      </div>
+      <div class="stat-card" style="flex:1;">
+        <div class="stat-label">US control intensity yr 15</div>
+        <div class="stat-val" id="u-final">—</div>
+        <div class="stat-sub">index (0–100)</div>
+      </div>
+      <div class="stat-card" style="flex:1;">
+        <div class="stat-label">Allied alignment yr 15</div>
+        <div class="stat-val" id="a-final">—</div>
+        <div class="stat-sub" id="a-status">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="ctrl-row section">
+    <div class="ctrl-group">
+      <span>China investment multiplier</span>
+      <input type="range" id="cim" min="1" max="10" step="1" value="6" oninput="run()">
+      <span class="ctrl-val" id="cim-v">6</span>
+    </div>
+    <div class="ctrl-group">
+      <span>US perception lag (yr)</span>
+      <input type="range" id="upl" min="1" max="6" step="1" value="2" oninput="run()">
+      <span class="ctrl-val" id="upl-v">2</span>
+    </div>
+    <div class="ctrl-group">
+      <span>US control response speed</span>
+      <input type="range" id="ucr" min="1" max="10" step="1" value="5" oninput="run()">
+      <span class="ctrl-val" id="ucr-v">5</span>
+    </div>
+    <div class="ctrl-group">
+      <span>Diplomatic friction</span>
+      <input type="range" id="df" min="0" max="10" step="1" value="7" oninput="run()">
+      <span class="ctrl-val" id="df-v">7</span>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button onclick="preset('current')" id="btn-current" class="active">Current trajectory</button>
+    <button onclick="preset('deal')" id="btn-deal">Negotiated ceiling</button>
+    <button onclick="preset('crunch')" id="btn-crunch">Crisis acceleration</button>
+    <button onclick="preset('decouple')" id="btn-decouple">Full decoupling</button>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend section" style="margin-bottom:8px;">
+    <div class="leg"><div class="leg-swatch" style="background:#378ADD;"></div>China actual capability</div>
+    <div class="leg"><div class="leg-swatch" style="background:#e24b4a;"></div>US control intensity</div>
+    <div class="leg"><div class="leg-swatch" style="background:#e8a020;"></div>Perception gap (US overestimate)</div>
+    <div class="leg"><div class="leg-swatch" style="background:#1D9E75;height:0;border-top:2px dashed #1D9E75;"></div>Allied alignment</div>
+  </div>
+
+  <!-- CHART -->
+  <div class="chart-wrap section">
+    <canvas id="chart-esc" height="320"></canvas>
+  </div>
+
+  <div id="insight-esc" class="insight red" style="margin-top:12px;"></div>
+
+  <!-- STRUCTURAL EXPLANATION -->
+  <div class="section" style="margin-top:32px;">
+    <h2>Why R2 is a ratchet, not a cycle</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>The perception gap mechanism</h3>
+        <p>The US responds to China's semiconductor capability with a perception lag of 1–3 years (intelligence assessment cycles, declassification delays, analytical lag). This means US policy is always calibrated to capability that existed years ago.</p>
+        <p style="margin-top:8px;">The result: even a perfectly rational, proportionate US response looks like overcorrection from China's vantage point — because by the time the US responds, China has already moved beyond the capability level that triggered the response. This generates escalation without either side intending it.</p>
+      </div>
+      <div class="card">
+        <h3>Allied fragmentation as an amplifier</h3>
+        <p>As US control intensity rises, allied alignment falls — ASML export control enforcement strains Dutch-US relations; Japanese SME controls create friction; Korean firms lobby against restrictions on their China revenue.</p>
+        <p style="margin-top:8px;">Below ~40% allied alignment, US controls begin to lose coalition effect — China sources restricted tools from non-compliant second-tier suppliers. This partially offsets US controls, frustrating their effectiveness, which in turn drives further US escalation. A secondary reinforcing loop within R2.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENARIO TABLE -->
+  <div class="section">
+    <h2>Scenario comparison</h2>
+    <table class="node-table" style="background:var(--bg2);border-radius:var(--r2);">
+      <thead><tr><th>Scenario</th><th>China capability yr 15</th><th>US control intensity yr 15</th><th>Allied alignment yr 15</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--text);">Current trajectory</td><td style="color:var(--amber2);">~65</td><td style="color:var(--red2);">~70</td><td style="color:var(--amber2);">~45%</td><td style="color:var(--text2);font-size:11px;">Contested phase. Highest instability window.</td></tr>
+        <tr><td style="color:var(--text);">Negotiated ceiling</td><td style="color:var(--teal2);">~35</td><td style="color:var(--teal2);">~30</td><td style="color:var(--teal2);">~70%</td><td style="color:var(--text2);font-size:11px;">Only deflation scenario. Requires diplomatic breakthrough.</td></tr>
+        <tr><td style="color:var(--text);">Crisis acceleration</td><td style="color:var(--red2);">~85</td><td style="color:var(--red2);">~95</td><td style="color:var(--red2);">~25%</td><td style="color:var(--text2);font-size:11px;">Near-parity. Choke-point structural advantage erodes.</td></tr>
+        <tr><td style="color:var(--text);">Full decoupling</td><td style="color:var(--amber2);">~80</td><td style="color:var(--red2);">~100</td><td style="color:var(--red2);">~20%</td><td style="color:var(--text2);font-size:11px;">Maximum tension. Two parallel ecosystems. Highest material price volatility.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+applyChartDefaults();
+
+const YRS = 15, DT2 = 0.2;
+let chart;
+
+const PRESETS = {
+  current:  { cim:6, upl:2, ucr:5, df:7 },
+  deal:     { cim:3, upl:1, ucr:2, df:2 },
+  crunch:   { cim:9, upl:3, ucr:9, df:9 },
+  decouple: { cim:8, upl:1, ucr:10, df:10 },
+};
+
+function getP() {
+  const ids = ['cim','upl','ucr','df'];
+  const p = {};
+  ids.forEach(id => {
+    p[id] = +document.getElementById(id).value;
+    document.getElementById(id+'-v').textContent = p[id];
+  });
+  return p;
+}
+
+function simulate(p) {
+  const steps = Math.round(YRS / DT2);
+  const lagSteps = Math.round(p.upl / DT2);
+
+  let chinaCapab = 15, usControl = 20, alliedAlign = 60;
+  let capHistory = new Array(lagSteps).fill(15);
+
+  const tA=[], cA=[], uA=[], gA=[], aA=[];
+
+  for (let i = 0; i < steps; i++) {
+    const usPerceived = capHistory[0];
+    capHistory.push(chinaCapab); capHistory.shift();
+
+    const perceivedGap = Math.max(0, usPerceived - 10);
+    const controlPressure = perceivedGap * p.ucr * 0.08;
+    const dipFriction = p.df * 0.06;
+
+    const dUsControl = Math.min(3, controlPressure - dipFriction * usControl * 0.01);
+    usControl = Math.min(100, Math.max(0, usControl + dUsControl * DT2));
+
+    const chinaInvest = usControl * p.cim * 0.15;
+    const capGrowth = chinaInvest * (1 - chinaCapab / 110);
+    chinaCapab = Math.min(105, chinaCapab + capGrowth * DT2);
+
+    const dAlign = -(usControl * 0.08) + 2;
+    alliedAlign = Math.min(100, Math.max(0, alliedAlign + dAlign * DT2));
+
+    const perceptionGap = Math.max(0, usPerceived - chinaCapab + usControl * 0.1);
+
+    if (i % 5 === 0) {
+      tA.push(+(i * DT2).toFixed(1));
+      cA.push(+chinaCapab.toFixed(1));
+      uA.push(+usControl.toFixed(1));
+      gA.push(+perceptionGap.toFixed(1));
+      aA.push(+alliedAlign.toFixed(1));
+    }
+  }
+  return { tA, cA, uA, gA, aA };
+}
+
+function phaseLabel(finalC) {
+  if (finalC > 80) return 'Near-parity';
+  if (finalC > 55) return 'Contested';
+  return 'Dominated';
+}
+
+function phaseColor(finalC) {
+  if (finalC > 80) return 'var(--red2)';
+  if (finalC > 55) return 'var(--amber2)';
+  return 'var(--teal2)';
+}
+
+function updateStats(p, d) {
+  const fc = d.cA[d.cA.length-1];
+  const fu = d.uA[d.uA.length-1];
+  const fa = d.aA[d.aA.length-1];
+  document.getElementById('c-final').textContent = Math.round(fc);
+  document.getElementById('u-final').textContent = Math.round(fu);
+  document.getElementById('a-final').textContent = Math.round(fa) + '%';
+  document.getElementById('a-status').textContent = fa < 40 ? 'Coalition fragmenting' : fa < 60 ? 'Coalition strained' : 'Coalition intact';
+  const pl = document.getElementById('phase-label');
+  pl.textContent = phaseLabel(fc);
+  pl.style.color = phaseColor(fc);
+}
+
+function insightText(p, d) {
+  const fc = d.cA[d.cA.length-1];
+  const fu = d.uA[d.uA.length-1];
+  const fa = d.aA[d.aA.length-1];
+  const ratchet = fu > 60;
+  const alliedFrag = fa < 40;
+  return `After ${YRS}yr: China capability ~${Math.round(fc)}, US control intensity ~${Math.round(fu)}, allied alignment ~${Math.round(fa)}%. ` +
+    `${ratchet ? 'R2 in ratchet mode — no natural ceiling.' : 'Control intensity manageable — diplomatic friction acting as partial brake.'} ` +
+    `${alliedFrag ? 'Allied fragmentation below 40% risks coalition loss of effect.' : 'Coalition broadly intact.'} ` +
+    `Perception lag ${p.upl}yr means US responds to ${p.upl}yr-old capability data — systematically producing overcorrection.`;
+}
+
+function run() {
+  const p = getP();
+  const d = simulate(p);
+  updateStats(p, d);
+  document.getElementById('insight-esc').textContent = insightText(p, d);
+
+  const datasets = [
+    { label:'China capability', data:d.cA, borderColor:'#378ADD', backgroundColor:'rgba(55,138,221,.05)', borderWidth:2, pointRadius:0, tension:0.3, fill:true },
+    { label:'US control intensity', data:d.uA, borderColor:'#e24b4a', borderWidth:2, pointRadius:0, tension:0.3 },
+    { label:'Perception gap', data:d.gA, borderColor:'#e8a020', borderWidth:1.5, pointRadius:0, tension:0.3 },
+    { label:'Allied alignment', data:d.aA, borderColor:'#1D9E75', borderWidth:1.5, borderDash:[5,3], pointRadius:0, tension:0.3 },
+  ];
+
+  if (chart) {
+    chart.data.labels = d.tA;
+    datasets.forEach((ds, i) => { chart.data.datasets[i].data = ds.data; });
+    chart.update('none');
+  } else {
+    chart = new Chart(document.getElementById('chart-esc'), {
+      type: 'line',
+      data: { labels: d.tA, datasets },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: { duration:300 },
+        interaction: { mode:'index', intersect:false },
+        plugins: { legend:{ display:false } },
+        scales: {
+          x: { grid:{ color:'rgba(37,43,56,.8)' }, ticks:{ maxTicksLimit:10 }, title:{ display:true, text:'Years from now', color:'#4a5166' } },
+          y: { grid:{ color:'rgba(37,43,56,.8)' }, min:0, max:108, title:{ display:true, text:'Index (0–100)', color:'#4a5166' } },
+        }
+      }
+    });
+  }
+}
+
+function preset(name) {
+  const s = PRESETS[name];
+  Object.keys(s).forEach(k => { document.getElementById(k).value = s[k]; });
+  Object.keys(PRESETS).forEach(k => document.getElementById('btn-'+k).classList.remove('active'));
+  document.getElementById('btn-'+name).classList.add('active');
+  run();
+}
+
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Driver Tree — Semiconductor Choke-Points</title>
+<link rel="stylesheet" href="css/main.css">
+<style>
+.tree-tier { margin-bottom: 10px; }
+.tier-label-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.tier-num {
+  font-family: var(--mono); font-size: 9px; font-weight: 600;
+  color: var(--text3); letter-spacing: .1em;
+  text-transform: uppercase; white-space: nowrap;
+  min-width: 56px;
+}
+.nodes-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.node-btn {
+  display: flex; flex-direction: column;
+  padding: 10px 14px;
+  background: var(--bg3); border-radius: var(--r2);
+  cursor: pointer; transition: border-color .15s, background .15s;
+  text-align: left; min-width: 180px; flex: 1;
+  border-width: 1px; border-style: solid;
+}
+.node-btn:hover { background: var(--bg4); }
+.node-btn.active { background: var(--bg4); }
+.node-name { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.node-sub  { font-family: var(--sans); font-size: 10px; color: var(--text2); line-height: 1.4; }
+.connector-v {
+  display: flex; justify-content: center;
+  height: 18px; margin: 0 0 2px;
+}
+.connector-v::before {
+  content: ''; display: block;
+  width: 1px; background: var(--border2);
+  height: 100%;
+}
+
+/* node border colors by horizon */
+.h-red    { border-color: rgba(224,48,48,.4); }
+.h-amber  { border-color: rgba(232,160,32,.3); }
+.h-green  { border-color: rgba(64,160,64,.3); }
+.h-blue   { border-color: rgba(48,112,192,.3); }
+.h-gray   { border-color: var(--border); }
+
+/* active glow */
+.h-red.active    { border-color: var(--red2); box-shadow: 0 0 0 1px rgba(224,48,48,.2); }
+.h-amber.active  { border-color: var(--amber); box-shadow: 0 0 0 1px rgba(232,160,32,.15); }
+.h-green.active  { border-color: var(--green2); box-shadow: 0 0 0 1px rgba(64,160,64,.15); }
+.h-blue.active   { border-color: var(--blue2); box-shadow: 0 0 0 1px rgba(48,112,192,.2); }
+.h-gray.active   { border-color: var(--text2); }
+</style>
+</head>
+<body>
+<script src="js/nav.js"></script>
+<script src="js/shared.js"></script>
+
+<div class="page">
+  <div class="page-header section">
+    <div class="page-header-left">
+      <div class="label" style="margin-bottom:8px;">Module 01 — Static Baseline</div>
+      <h1 class="page-title">Semiconductor Ecosystem Driver Tree</h1>
+      <p class="page-subtitle">Five-level dependency map from physical infrastructure (roots) to HPC output (fruit). Click any node to expand substitution timeline assessment and confidence data.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;flex-shrink:0;">
+      <div class="legend" style="flex-direction:column;gap:4px;">
+        <div class="leg"><div class="leg-swatch" style="background:var(--red2);height:3px;"></div><span>0–2 yr Critical</span></div>
+        <div class="leg"><div class="leg-swatch" style="background:var(--amber);height:3px;"></div><span>2–5 yr Constrained</span></div>
+        <div class="leg"><div class="leg-swatch" style="background:var(--green2);height:3px;"></div><span>5–10 yr Transitioning</span></div>
+        <div class="leg"><div class="leg-swatch" style="background:var(--blue2);height:3px;"></div><span>Infrastructure</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="tree-container"></div>
+
+  <!-- DETAIL PANEL -->
+  <div class="detail-panel" id="detail">
+    <div class="detail-close" onclick="closeDetail()">✕ close</div>
+    <div class="detail-title" id="d-title"></div>
+    <div class="grid-2" style="gap:8px;margin-bottom:12px;" id="d-stats"></div>
+    <div class="ladder" id="d-ladder"></div>
+    <div class="insight" id="d-cite" style="margin-top:12px;font-size:10px;color:var(--text3);border-left-color:var(--border2);"></div>
+  </div>
+
+</div>
+
+<script>
+const NODES = [
+  { tier: 5, tierLabel: 'Level 5 — HPC output (the fruit)',
+    nodes: [
+      { id:'ai', name:'AI / HPC systems', sub:'Nvidia Blackwell, H100 clusters', h:'gray', conf:'—',
+        title:'AI / HPC systems — the demand engine', stats:[['Role','Output / demand driver'],['Constraint','CoWoS packaging; HBM bandwidth'],['Demand growth','>150% annually'],['Key buyers','Hyperscalers, defence']],
+        ladder:[['Output','Demand for advanced compute doubles every 12–18 months, amplifying every upstream constraint through the system. Not a choke-point itself — the variable that makes all choke-points matter more.',],['2–5 yr','Architecture shifts (CXL pooling) may reduce per-chip HBM. Efficiency gains modest vs. demand growth.',],['5–10 yr','New compute paradigms (neuromorphic, photonic) could reduce leading-edge silicon dependency — but not before 2032 at earliest.']],
+        cite:'Goldman Sachs data centre power forecast 2026; PwC Semiconductor Beyond 2026.' },
+      { id:'5g', name:'5G / 6G infrastructure', sub:'RF front-ends, base-station ASICs', h:'gray', conf:'—',
+        title:'5G / 6G — the gallium/GaAs dependency nexus',
+        stats:[['Gallium dependency','Critical — GaN/GaAs RF modules'],['China supply','~98% primary gallium'],['Export controls','Active since Jul 2023'],['Substitution','GaN alternatives R&D stage']],
+        ladder:[['0–2 yr','GaAs/GaN RF front-ends have no viable substitute. 5G rollout in Western nations is effectively gated by gallium supply — a material with zero Western primary production.',],['2–5 yr','GaN-on-silicon reducing GaAs dependency in some applications. Not all.',],['5–10 yr','Ga₂O₃ power devices potentially viable subset by 2030. RF applications harder.']],
+        cite:'CSIS Mineral Demands for Resilient Semiconductor Supply Chains 2025; BCG/EE Times 2025.' },
+      { id:'def', name:'Defence systems', sub:'Guidance, radar, encryption ASICs', h:'gray', conf:'—',
+        title:'Defence electronics — highest strategic sensitivity',
+        stats:[['REE dependency','Critical — magnets in guidance systems'],['Gallium use','GaAs in radar, EW systems'],['Export control status','Controlled both ways'],['Stockpile policy','US DoD strategic reserve expanding']],
+        ladder:[['0–2 yr','REE magnets and gallium-based radar systems create direct defence vulnerability to China supply chain leverage.',],['2–5 yr','DoD domestic sourcing programs accelerating — highest-priority reshoring. Still years from production scale.',],['5–10 yr','Domestic REE processing and gallium refining viable for defence-grade quantities (not commercial scale).']],
+        cite:'Carnegie Endowment for International Peace 2026; CSIS 2025.' }
+    ]
+  },
+  { tier: 4, tierLabel: 'Level 4 — Advanced packaging & fab (the branches)',
+    nodes: [
+      { id:'cowos', name:'CoWoS packaging', sub:'TSMC near-monopoly, sold out', h:'red', conf:'85%',
+        title:'CoWoS — the invisible AI production gate',
+        stats:[['TSMC share','~90%+ advanced CoWoS'],['Status (2026)','Fully sold out through mid-2026'],['Capacity growth','3× in 3 yrs — still demand-constrained'],['Market error','HBM cited; CoWoS is the actual gate']],
+        ladder:[['0–2 yr CRITICAL','Every Nvidia Blackwell/H100 requires CoWoS. No silicon inventory resolves this — the bottleneck is packaging, not wafer fabrication.',],['2–5 yr','Intel, Samsung, ASE qualifying CoWoS-equivalent. 12–18 month qualification per step.',],['5–10 yr','Multi-vendor market likely by 2029–30. TSMC yield advantage may persist.']],
+        cite:'Fusion Worldwide AI Bottleneck Report 2026; iStart-tek CoWoS/HBM analysis Apr 2026.' },
+      { id:'hbm', name:'HBM memory', sub:'SK Hynix / Samsung 80% share', h:'amber', conf:'≥90%',
+        title:'HBM — structural shortage feeding AI acceleration',
+        stats:[['Market concentration','SK Hynix + Samsung ~80%'],['Price surge (2025)','+246% year-over-year'],['TSV lead time','18–24 months — no quick fix'],['Hormuz exposure','Dual: energy + helium via S. Korea']],
+        ladder:[['0–2 yr HIGH','HBM demand >150% annually. SK Hynix: 64.7% He from Qatar + 70% oil via Hormuz. One Hormuz event hits HBM via two independent physical pathways.',],['2–5 yr','Micron scaling HBM3E but from small base. KGD yield risk constrains effective output.',],['5–10 yr','Micron + CXMT (China) could reach 20–30% combined share by 2030.']],
+        cite:'Global X ETFs Memory Bottleneck 2025; Silicon Analysts 2025; Carnegie Endowment 2026.' },
+      { id:'tsmc', name:'TSMC logic fabs', sub:'90% of sub-5nm global output', h:'red', conf:'≥90%',
+        title:'TSMC — the 90% concentration risk',
+        stats:[['Advanced logic share','~90% of sub-5nm globally'],['Yield vs. China','TSMC >90%; SMIC est. 30–50%'],['Arizona status','N4 ramping; ~3 yr behind Taiwan'],['JPMorgan note','"Potential fault line" — Mid-Year 2026']],
+        ladder:[['0–2 yr CRITICAL','Taiwan Strait military action is the only event that simultaneously disrupts all Level 5 output. No available substitute at leading-edge yield.',],['2–5 yr','TSMC Arizona N4 ramping; Intel Ohio scheduled. Both at cost/yield penalty.',],['5–10 yr','Partial geographic insurance by 2028–29. Leading-edge yield parity with Taiwan: 2030 at earliest.']],
+        cite:'TrendForce 2026; JPMorgan Mid-Year Outlook 2026; PwC Semiconductor Beyond 2026.' }
+    ]
+  },
+  { tier: 3, tierLabel: 'Level 3 — Capital equipment (the trunk)',
+    nodes: [
+      { id:'euv', name:'ASML EUV', sub:'Sole global source, 60–80 units/yr', h:'red', conf:'≥90%',
+        title:'ASML EUV — the single most critical machine in the world economy',
+        stats:[['Annual production','60–80 EUV units globally'],['Unit cost','~$150–200M; High-NA ~$350M'],['Supplier network','~4,700 tier-1; 2 single-source'],['China access','Effectively banned since 2019–2023']],
+        ladder:[['0–2 yr CRITICAL','No alternative producer. Any ASML facility event has 12–18 month delay then compresses global leading-edge silicon for 2–3 years.',],['2–5 yr','High-NA EUV ramp adds capacity modestly. China (SMEE) remains 5+ nodes behind.',],['5–10 yr','High-NA EUV ramp could provide meaningful additional capacity. If China achieves functional equivalent (unverified), monopoly risk → duopoly risk.']],
+        cite:'ASML Annual Report 2024; CSET Georgetown EUV report 2023; BIS-2021-0036 filing.' },
+      { id:'zeiss', name:'Zeiss / Trumpf optics', sub:'Single-source, months lead time', h:'red', conf:'85–90%',
+        title:'Zeiss SMT & Trumpf — hidden dependencies inside ASML',
+        stats:[['Mirror spec','Sub-0.1nm flatness across meter scale'],['Lead time','12–18 months per mirror set'],['Laser spec','50,000 Sn droplets/sec; ~220,000°C'],['Location risk','Both facilities in Germany']],
+        ladder:[['0–2 yr CRITICAL','No alternative for Si/Mo multilayer Bragg mirrors or high-power CO₂ lasers. A single facility disruption halts all new EUV production globally.',],['2–5 yr','Alternative optics programs in Japan/S. Korea at R&D stage. Not production-ready before 2029.',],['5–10 yr','No credible challenger expected before 2030. Germany facility risk unhedged throughout.']],
+        cite:'Zeiss SMT EUV white paper; Trumpf EUV drive laser documentation; ASML BIS filing.' },
+      { id:'sme', name:'Deposition & etch (SME)', sub:'AMAT, Lam, TEL — concentrated trio', h:'amber', conf:'75–85%',
+        title:'Deposition, etch & CVD — three-firm oligopoly',
+        stats:[['Key vendors','Applied Materials, Lam Research, TEL'],['Structure','Oligopoly — not single-source'],['Export controls','US + Japan controls active'],['China alternatives','NAURA, AMEC — older nodes']],
+        ladder:[['0–2 yr MODERATE','Three-firm concentration is more resilient than ASML monopoly. Alternative vendors exist for many tool types.',],['2–5 yr','Chinese tool vendors approaching leading-edge capability at some steps.',],['5–10 yr','Credible 4th-party ecosystem structurally plausible. Concentration risk diminishes.']],
+        cite:'Applied Materials, Lam Research, Tokyo Electron filings 2025; CSET Georgetown 2023.' }
+    ]
+  },
+  { tier: 2, tierLabel: 'Level 2 — Critical materials (the sap)',
+    nodes: [
+      { id:'ga-ge', name:'Gallium · Germanium · REEs', sub:'China export controls active 2023–25', h:'red', conf:'≥90%',
+        title:'Gallium, Germanium, REEs — geopolitical leverage materials',
+        stats:[['Ga supply','~98% primary from China; zero US production'],['REE refining','~91% China (IEA 2024, S&P Global)'],['Export controls','Ga/Ge: Jul 2023; 7 REEs: Apr 2025'],['REE magnet impact','Dy/Tb for EUV motors — effectively unavailable']],
+        ladder:[['0–2 yr CRITICAL','No Western primary gallium production at scale. Only ~50% of EU REE applications approved through late 2025. EUV maintenance directly threatened by Dy/Tb denial.',],['2–5 yr','MP Materials, Lynas scaling REE separation. Ga₂O₃ substitute viable "in a few years" (BCG). Not production-ready 2026–27.',],['5–10 yr','Western REE processing could reach 30–40% of needs by 2030 if investment commitments hold.']],
+        cite:'CSIS 2025; IEA Critical Minerals 2024; BCG/EE Times 2025; Payne Institute Colorado 2025.' },
+      { id:'helium', name:'Helium · Specialty gases', sub:'Qatar 30% global; Ras Laffan attack Feb 2026', h:'red', conf:'≥90%',
+        title:'Helium — the most underpriced systemic risk',
+        stats:[['Qatar share','~30% global helium supply'],['Ras Laffan (Feb 2026)','27–30% of global supply offline'],['S. Korea dependency','64.7% He from Qatar (2025)'],['Taiwan dependency','~69% from GCC states (Barclays 2024)']],
+        ladder:[['0–2 yr CRITICAL','Cannot be synthesised economically. 60–90 day Hormuz/Ras Laffan closure triggers fab constraints. EUV optics cooling, MRI, HDD drives all impacted simultaneously.',],['2–5 yr','Helium recycling systems (currently ~40% recovery) being accelerated. US/Canadian He fields under development.',],['5–10 yr','Recycling could reduce fab He intensity 50–60%. New geological supply reduces but does not eliminate Qatar/GCC dependency.']],
+        cite:'USGS Helium 2025; J2Sourcing Helium Crisis Analysis 2026; Barclays 2024; QatarEnergy.' },
+      { id:'w-hpq', name:'Tungsten · HPQ · PFAS', sub:'W +557%; 3M PFAS exit 2025', h:'amber', conf:'≥90%',
+        title:'Tungsten, HPQ & PFAS — the invisible material constraints',
+        stats:[['Tungsten price','$2,250/MTU — +557% since Feb 2025 controls'],['China W share','~79% global mine production (USGS)'],['PFAS','3M exited all PFAS manufacturing end-2025'],['HPQ CAGR','10.7% through 2033; supply constrained']],
+        ladder:[['0–2 yr HIGH','Tungsten: no substitute at sub-nm interconnects. PFAS: 1–3 month fab coolant stocks; no drop-in substitute.',],['2–5 yr','W recycling from scrap scaling. PFAS alternatives being qualified (12–18 mo per step). HPQ new entrants in Brazil, Turkey.',],['5–10 yr','PFAS alternatives viable for most applications by 2028–30. Western W mining (Almonty Korea) marginal relief.']],
+        cite:'BMO Capital Markets 2026; Fastmarkets/Bloomberg; ChemsecOrg 3M PFAS review 2026; CRU Group HPQ 2025.' }
+    ]
+  },
+  { tier: 1, tierLabel: 'Level 1 — Physical infrastructure (the roots)',
+    nodes: [
+      { id:'infra', name:'Water · Electricity · Land · Maritime routes', sub:'UPW 3–10M gal/day · 2,300 GW grid queue · Hormuz triple vector', h:'blue', conf:'≥90%',
+        title:'Physical infrastructure — the location-dependent triad',
+        stats:[['UPW consumption','3–10M gal/day per megafab'],['US grid queue','~2,300 GW stuck; avg 5+ yr wait (LBNL)'],['Hormuz flow','20M bbl/day oil + 20% LNG + 30% global He'],['TSMC yield gap','>90% TSMC vs 30–50% China domestic']],
+        ladder:[['0–2 yr SYSTEMIC','Grid queue is now the #1 constraint on new AI data-centre and fab development — outranking capital and land. Hormuz triple-vector (energy + helium + HBM) is the most underpriced systemic risk.',],['2–5 yr','NEPA reform could reduce grid queue 30–40%. Nuclear SMRs fast-tracked. Water recycling -25–30% intensity.',],['5–10 yr','Geographic diversification of logic fabs (AZ, OH, TX) provides partial Taiwan insurance at yield penalty. Grid additions if greenlit now come online 2030–32.']],
+        cite:'Lawrence Berkeley NL grid queue 2024; Goldman Sachs 2026; TNFD Water Dependency Feb 2026; Carnegie Endowment 2026.' }
+    ]
+  }
+];
+
+function renderTree() {
+  const container = document.getElementById('tree-container');
+  // Build from bottom (L1) to top (L5) for visual flow, but display L5 first
+  NODES.forEach((tier, ti) => {
+    const tierDiv = document.createElement('div');
+    tierDiv.className = 'tree-tier';
+
+    const labelRow = document.createElement('div');
+    labelRow.className = 'tier-label-row';
+    labelRow.innerHTML = `<span class="tier-num">L${tier.tier}</span><span class="label" style="color:var(--text2)">${tier.tierLabel}</span>`;
+    tierDiv.appendChild(labelRow);
+
+    const row = document.createElement('div');
+    row.className = 'nodes-row';
+
+    tier.nodes.forEach(n => {
+      const btn = document.createElement('button');
+      btn.className = `node-btn h-${n.h}`;
+      btn.id = 'btn-' + n.id;
+      btn.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:4px;">
+          <span class="node-name">${n.name}</span>
+          ${n.conf !== '—' ? `<span class="badge ${n.h==='red'?'badge-red':n.h==='amber'?'badge-amber':n.h==='blue'?'badge-blue':'badge-teal'}" style="flex-shrink:0;">${n.conf}</span>` : ''}
+        </div>
+        <span class="node-sub">${n.sub}</span>`;
+      btn.onclick = () => openDetail(n);
+      row.appendChild(btn);
+    });
+
+    tierDiv.appendChild(row);
+
+    // Connector except after last tier
+    if (ti < NODES.length - 1) {
+      const conn = document.createElement('div');
+      conn.className = 'connector-v';
+      tierDiv.appendChild(conn);
+    }
+
+    container.appendChild(tierDiv);
+  });
+}
+
+let activeId = null;
+function openDetail(n) {
+  if (activeId) {
+    document.getElementById('btn-' + activeId)?.classList.remove('active');
+  }
+  activeId = n.id;
+  document.getElementById('btn-' + n.id).classList.add('active');
+
+  document.getElementById('d-title').textContent = n.title;
+
+  // Stats grid
+  const stats = document.getElementById('d-stats');
+  stats.innerHTML = n.stats.map(([k,v]) => `
+    <div class="stat-card" style="padding:10px 12px;">
+      <div class="stat-label">${k}</div>
+      <div style="font-family:var(--mono);font-size:11px;font-weight:500;color:var(--text);margin-top:3px;">${v}</div>
+    </div>`).join('');
+
+  // Ladder
+  const ladder = document.getElementById('d-ladder');
+  const cls = ['rung-r','rung-a','rung-g'];
+  ladder.innerHTML = n.ladder.map(([label, text], i) => `
+    <div class="rung ${cls[i]}">
+      <strong>${label}</strong>${text}
+    </div>`).join('');
+
+  // Cite
+  document.getElementById('d-cite').textContent = 'Sources: ' + n.cite;
+
+  const panel = document.getElementById('detail');
+  panel.classList.add('open');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function closeDetail() {
+  document.getElementById('detail').classList.remove('open');
+  if (activeId) {
+    document.getElementById('btn-' + activeId)?.classList.remove('active');
+    activeId = null;
+  }
+}
+
+renderTree();
+</script>
+</body>
+</html>

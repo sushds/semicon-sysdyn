@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pain Node Decomposed — Semiconductor Choke-Points</title>
+<link rel="stylesheet" href="css/main.css">
+<style>
+.channel-card {
+  padding: 14px 16px;
+  border-radius: var(--r2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.channel-card.ch-amber { border-left: 3px solid var(--amber); }
+.channel-card.ch-red   { border-left: 3px solid var(--red2); }
+.channel-card.ch-blue  { border-left: 3px solid var(--blue2); }
+.channel-card:hover { border-color: var(--border2); background: var(--bg3); }
+.channel-card.selected { background: var(--bg3); }
+
+.response-card {
+  padding: 10px 14px;
+  border-radius: var(--r2);
+  border: 1px solid var(--border);
+  background: var(--bg3);
+}
+.response-card.resp-teal { border-left: 2px solid var(--teal2); }
+.response-card.resp-blue { border-left: 2px solid var(--blue2); }
+
+.flow-arrow {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text3); font-size: 18px; padding: 4px 0;
+}
+</style>
+</head>
+<body>
+<script src="js/nav.js"></script>
+<script src="js/shared.js"></script>
+
+<div class="page">
+
+  <div class="page-header section">
+    <div class="page-header-left">
+      <div class="label" style="margin-bottom:8px;">Module 05 — Structural Decomposition</div>
+      <h1 class="page-title">Western Semiconductor Pain — Decomposed</h1>
+      <p class="page-subtitle">The original CLD treats "Western semiconductor pain" as a single scalar node. This is the critical modelling error that loses all investment timing signal. Correct structure: four distinct inflow channels, each triggering a different response function with a different delay. Only one of five response functions actually drains the scarcity stock.</p>
+    </div>
+  </div>
+
+  <!-- CORE CRITIQUE -->
+  <div class="section">
+    <div class="insight red">
+      Modelling error: summing four inflow channels into one scalar loses the timing structure. A cost-inflation signal does not trigger capex reshoring until it persists above the policy threshold for several quarters. An export control signal triggers industrial policy response within months. Treating them identically produces incorrect loop timing — and wrong investment signals.
+    </div>
+  </div>
+
+  <!-- FOUR CHANNELS -->
+  <div class="section">
+    <h2>Four pain inflow channels</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;">
+
+      <div class="channel-card ch-amber" onclick="selectChannel('ch1')" id="card-ch1">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-family:var(--mono);font-size:10px;font-weight:600;color:var(--amber2);">Channel 1</span>
+          <span class="badge badge-amber">Fast · Visible</span>
+        </div>
+        <h3>Cost inflation pain</h3>
+        <p style="font-size:11px;margin-top:4px;">Price spikes in gallium, tungsten, helium, PFAS. Appears in quarterly earnings within 1–2 quarters. Most legible signal — and therefore most heavily priced by markets. Does not trigger the structural responses needed to actually relieve the choke-point.</p>
+        <div style="margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--text3);">Response trigger: Procurement hedging · 1–4 quarters</div>
+      </div>
+
+      <div class="channel-card ch-amber" onclick="selectChannel('ch2')" id="card-ch2">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-family:var(--mono);font-size:10px;font-weight:600;color:var(--amber2);">Channel 2</span>
+          <span class="badge badge-amber">Medium · Partial</span>
+        </div>
+        <h3>Throughput constraint pain</h3>
+        <p style="font-size:11px;margin-top:4px;">Actual production bottlenecks: CoWoS sold out, HBM lead times 18–24 months, EUV allocation queues. Shows up in revenue guidance misses and delivery delays. More dangerous than cost inflation because it affects output, not just margin.</p>
+        <div style="margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--text3);">Response trigger: Capex reshoring · 3–5 years</div>
+      </div>
+
+      <div class="channel-card ch-red" onclick="selectChannel('ch3')" id="card-ch3">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-family:var(--mono);font-size:10px;font-weight:600;color:var(--red2);">Channel 3</span>
+          <span class="badge badge-red">Slow · INVISIBLE</span>
+        </div>
+        <h3>Latent vulnerability pain</h3>
+        <p style="font-size:11px;margin-top:4px;">The knowledge that a single event — Hormuz closure, Taiwan Strait incident, Zeiss facility fire — could instantly convert stable supply into crisis. Does not appear in any financial statement. Carried as strategic risk by governments, invisible to commodity markets.</p>
+        <div style="margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--text3);">Response trigger: Strategic stockpiling · 6–18 months</div>
+      </div>
+
+      <div class="channel-card ch-red" onclick="selectChannel('ch4')" id="card-ch4">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-family:var(--mono);font-size:10px;font-weight:600;color:var(--red2);">Channel 4</span>
+          <span class="badge badge-red">Very slow · Political</span>
+        </div>
+        <h3>Competitive erosion pain</h3>
+        <p style="font-size:11px;margin-top:4px;">The gradual narrowing of Western technology lead as China's domestic capability improves. Not experienced as an event — a slow directional shift. Triggers export controls and industrial policy, not procurement decisions. Feeds directly into R2 escalation.</p>
+        <div style="margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--text3);">Response trigger: Export controls / industrial policy · 6–24 months</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- STOCK AND RESPONSE STRUCTURE -->
+  <div class="section">
+    <h2>Pain stock → response function mapping</h2>
+    <div class="grid-2">
+      <div>
+        <div class="card" style="margin-bottom:12px;">
+          <h3>The aggregate pain stock</h3>
+          <p style="font-size:12px;">All four channels feed into a single accumulated stock. The stock drains through policy responses — but only when it crosses the policy threshold. Below threshold, signals are acknowledged but do not trigger structural responses.</p>
+          <div style="margin:12px 0;padding:10px;background:var(--bg);border-radius:var(--r);border:1px dashed rgba(226,75,74,.3);">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--red2);margin-bottom:4px;">POLICY THRESHOLD LINE</div>
+            <div style="font-size:11px;color:var(--text2);">Below: procurement hedging, minor adjustments. Above: capex commitments, export controls, industrial policy. The most important variable in the model — and the least discussed.</div>
+          </div>
+          <p style="font-size:12px;">The threshold is not fixed — it rises with competing priorities (capital allocation cycles, political cycles) and falls with acute events (Ras Laffan attack, Taiwan Strait incident). An acute event from Channel 3 (latent vulnerability) can instantly move the stock above threshold, triggering responses that persistent Channel 1 pain never triggered.</p>
+        </div>
+
+        <!-- THRESHOLD SIMULATION -->
+        <div class="card">
+          <h3>Threshold simulator</h3>
+          <div class="ctrl-row" style="margin-bottom:12px;">
+            <div class="ctrl-group">
+              <span>Ch1 cost pain</span>
+              <input type="range" id="ch1v" min="0" max="30" value="18" oninput="runThreshold()">
+              <span class="ctrl-val" id="ch1-v">18</span>
+            </div>
+            <div class="ctrl-group">
+              <span>Ch2 throughput</span>
+              <input type="range" id="ch2v" min="0" max="30" value="12" oninput="runThreshold()">
+              <span class="ctrl-val" id="ch2-v">12</span>
+            </div>
+            <div class="ctrl-group">
+              <span>Ch3 latent</span>
+              <input type="range" id="ch3v" min="0" max="30" value="8" oninput="runThreshold()">
+              <span class="ctrl-val" id="ch3-v">8</span>
+            </div>
+            <div class="ctrl-group">
+              <span>Ch4 erosion</span>
+              <input type="range" id="ch4v" min="0" max="30" value="10" oninput="runThreshold()">
+              <span class="ctrl-val" id="ch4-v">10</span>
+            </div>
+            <div class="ctrl-group">
+              <span>Policy threshold</span>
+              <input type="range" id="thresh" min="10" max="80" value="45" oninput="runThreshold()">
+              <span class="ctrl-val" id="thresh-v">45</span>
+            </div>
+          </div>
+          <canvas id="chart-thresh" height="160"></canvas>
+          <div id="thresh-insight" class="insight" style="margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <!-- RESPONSE FUNCTIONS -->
+      <div>
+        <h3 style="margin-bottom:12px;font-family:var(--mono);font-size:11px;color:var(--text2);letter-spacing:.06em;text-transform:uppercase;">Five response functions</h3>
+
+        <div class="response-card resp-teal" style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--teal2);">R1 Procurement substitution</span>
+            <span class="badge badge-teal">1–4 qtrs</span>
+          </div>
+          <p style="font-size:11px;margin-top:4px;">Triggered by: Ch1 (cost) above threshold. Does NOT relieve structural choke-point — only redistributes procurement. Produces market noise, not structural signal. Most visible to commodity markets; least analytically useful.</p>
+        </div>
+
+        <div class="response-card resp-teal" style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--teal2);">R2 Capex reshoring</span>
+            <span class="badge badge-teal">3–5 yr</span>
+          </div>
+          <p style="font-size:11px;margin-top:4px;">Triggered by: Ch2 (throughput) sustained above threshold. The ONLY response that actually flows into Western refining capacity. The correct response to watch for scarcity trade exit signals. Requires multi-quarter persistence above threshold to trigger.</p>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--teal2);margin-top:6px;">→ Feeds B1 balancing loop. Watch for: MP Materials, Lynas capacity announcements; EU CRM Act milestones.</div>
+        </div>
+
+        <div class="response-card resp-teal" style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--teal2);">R3 Strategic stockpiling</span>
+            <span class="badge badge-teal">6–18 mo</span>
+          </div>
+          <p style="font-size:11px;margin-top:4px;">Triggered by: Ch3 (latent vulnerability) above threshold — often from acute events. Buys time but does not resolve structural constraint. Creates temporary demand spikes that confuse market signals. Investor note: stockpile build = near-term price spike, not structural long thesis.</p>
+        </div>
+
+        <div class="response-card resp-blue" style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--blue2);">R4 Export controls / industrial policy</span>
+            <span class="badge badge-blue">6–24 mo</span>
+          </div>
+          <p style="font-size:11px;margin-top:4px;">Triggered by: Ch4 (competitive erosion) above threshold. Political response, not economic. Irreversible — once imposed, rarely rescinded. Feeds directly into R2 (escalation spiral). The response that converts economic competition into geopolitical conflict structure.</p>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--blue2);margin-top:6px;">→ Feeds R2 escalation loop. Each export control makes the next one more likely.</div>
+        </div>
+
+        <div class="response-card resp-blue" style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--blue2);">R5 Substitute R&D investment</span>
+            <span class="badge badge-blue">5–12 yr</span>
+          </div>
+          <p style="font-size:11px;margin-top:4px;">Triggered by: sustained pain across multiple channels. Longest delay. Only response that permanently breaks the choke-point (unlike reshoring which restores Western supply without eliminating Chinese leverage). Underinvested because the payoff horizon exceeds most capital allocation cycles.</p>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--blue2);margin-top:6px;">→ Feeds B2 substitution loop. Exit signal for the multi-year long thesis.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVESTOR IMPLICATIONS -->
+  <div class="section">
+    <h2>Investor implications of the decomposition</h2>
+    <table class="node-table" style="background:var(--bg2);border-radius:var(--r2);">
+      <thead><tr><th>Pain channel</th><th>Market pricing</th><th>Structural relevance</th><th>Investor action</th></tr></thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--amber2);">Ch1: Cost inflation</td>
+          <td style="color:var(--teal2);">Priced within 1–2 qtrs</td>
+          <td style="color:var(--text2);">Low — procurement noise</td>
+          <td style="font-size:11px;">Fade the initial spike; not a structural signal.</td>
+        </tr>
+        <tr>
+          <td style="color:var(--amber2);">Ch2: Throughput constraint</td>
+          <td style="color:var(--amber2);">Partially priced (guidance misses)</td>
+          <td style="color:var(--text);">High — feeds B1</td>
+          <td style="font-size:11px;">Enter long when throughput constraint persists 2+ quarters. Watch for capex reshoring announcements as exit trigger.</td>
+        </tr>
+        <tr>
+          <td style="color:var(--red2);">Ch3: Latent vulnerability</td>
+          <td style="color:var(--red2);">NOT priced (invisible in financials)</td>
+          <td style="color:var(--text);">Very high — trigger for acute crises</td>
+          <td style="font-size:11px;">Longest-conviction long. Hormuz, Taiwan Strait, ASML facility risks. Position before the event; exit during stockpile build (spike not signal).</td>
+        </tr>
+        <tr>
+          <td style="color:var(--red2);">Ch4: Competitive erosion</td>
+          <td style="color:var(--amber2);">Partially priced (geopolitical premium)</td>
+          <td style="color:var(--text);">High — feeds R2 ratchet</td>
+          <td style="font-size:11px;">Long Western semicon. infrastructure equities. Each export control escalation widens the investment moat. No exit signal — structural long.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+applyChartDefaults();
+
+let thChart;
+
+function runThreshold() {
+  const ch1 = +document.getElementById('ch1v').value;
+  const ch2 = +document.getElementById('ch2v').value;
+  const ch3 = +document.getElementById('ch3v').value;
+  const ch4 = +document.getElementById('ch4v').value;
+  const thresh = +document.getElementById('thresh').value;
+
+  ['ch1','ch2','ch3','ch4','thresh'].forEach(id => {
+    document.getElementById(id+'-v').textContent = document.getElementById(id+'v'||id).value;
+  });
+  document.getElementById('thresh-v').textContent = thresh;
+
+  const total = ch1 + ch2 + ch3 + ch4;
+  const labels = ['Ch1\nCost', 'Ch2\nThru', 'Ch3\nLatent', 'Ch4\nErosion', 'TOTAL'];
+  const values = [ch1, ch2, ch3, ch4, total];
+  const colors = values.map((v, i) => {
+    if (i === 4) return total >= thresh ? 'rgba(226,75,74,.8)' : 'rgba(64,160,64,.7)';
+    return ['rgba(232,160,32,.7)','rgba(232,160,32,.7)','rgba(224,48,48,.7)','rgba(224,48,48,.7)'][i];
+  });
+
+  const insight = total >= thresh
+    ? `Pain stock (${total}) is ABOVE policy threshold (${thresh}). Structural responses will be triggered. Check which channels are dominant — Ch2/throughput triggers capex reshoring (B1 feed). Ch4/erosion triggers export controls (R2 feed).`
+    : `Pain stock (${total}) is BELOW policy threshold (${thresh}). Only procurement hedging will be triggered. No structural relief will materialise. Scarcity stock continues to accumulate unaddressed.`;
+  document.getElementById('thresh-insight').textContent = insight;
+  document.getElementById('thresh-insight').className = 'insight ' + (total >= thresh ? 'red' : 'teal');
+
+  if (thChart) {
+    thChart.data.datasets[0].data = values;
+    thChart.data.datasets[0].backgroundColor = colors;
+    thChart.options.plugins.annotation = { annotations:{ threshold:{ type:'line', yMin:thresh, yMax:thresh, borderColor:'rgba(226,75,74,.6)', borderWidth:1, borderDash:[4,3], label:{ display:true, content:'threshold', color:'rgba(226,75,74,.8)', font:{size:9,family:'IBM Plex Mono'} } } } };
+    thChart.update('none');
+  } else {
+    thChart = new Chart(document.getElementById('chart-thresh'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets:[{ data:values, backgroundColor:colors, borderRadius:3, borderSkipped:false }]
+      },
+      options: {
+        responsive:true, maintainAspectRatio:false, animation:{duration:200},
+        plugins:{ legend:{display:false}, tooltip:{callbacks:{label: ctx => ' '+ctx.raw}} },
+        scales:{
+          x:{ grid:{display:false}, ticks:{color:'#4a5166',font:{size:9,family:'IBM Plex Mono'}} },
+          y:{ grid:{color:'rgba(37,43,56,.8)'}, min:0, max:100, ticks:{color:'#4a5166',font:{size:9}} }
+        }
+      }
+    });
+  }
+}
+
+function selectChannel(id) {
+  document.querySelectorAll('.channel-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('card-'+id)?.classList.add('selected');
+}
+
+runThreshold();
+</script>
+</body>
+</html>

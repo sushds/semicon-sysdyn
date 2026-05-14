@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materials Leverage Loop — Semiconductor Choke-Points</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<script src="js/nav.js"></script>
+<script src="js/shared.js"></script>
+
+<div class="page">
+
+  <div class="page-header section">
+    <div class="page-header-left">
+      <div class="label" style="margin-bottom:8px;">Module 03 — Interactive Simulation</div>
+      <h1 class="page-title">Materials Leverage Loop</h1>
+      <p class="page-subtitle">Stock-and-flow simulation of R1 (dominance reinforcer) vs B1 (price correction, 3–7 yr delay) vs B2 (substitution escape, 5–12 yr delay). Adjust parameters to see how delay structure determines whether the system overshoots or corrects in time.</p>
+    </div>
+  </div>
+
+  <!-- STAT ROW -->
+  <div class="grid-4 section" id="stat-row">
+    <div class="stat-card"><div class="stat-label">Scarcity peak</div><div class="stat-val" id="s-peak">—</div><div class="stat-sub" id="s-peak-t">—</div></div>
+    <div class="stat-card"><div class="stat-label">Scarcity at yr 20</div><div class="stat-val" id="s-final">—</div><div class="stat-sub">index (0–100)</div></div>
+    <div class="stat-card"><div class="stat-label">Refining capacity yr 20</div><div class="stat-val" id="w-final">—</div><div class="stat-sub">index (0–100)</div></div>
+    <div class="stat-card"><div class="stat-label">Sub. viability yr 20</div><div class="stat-val" id="v-final">—</div><div class="stat-sub">index (0–100)</div></div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="ctrl-row section">
+    <div class="ctrl-group">
+      <span>Export control severity</span>
+      <input type="range" id="ecs" min="1" max="10" step="1" value="7" oninput="run()">
+      <span class="ctrl-val" id="ecs-v">7</span>
+    </div>
+    <div class="ctrl-group">
+      <span>B1 delay — refining build (yr)</span>
+      <input type="range" id="b1d" min="1" max="10" step="1" value="5" oninput="run()">
+      <span class="ctrl-val" id="b1d-v">5</span>
+    </div>
+    <div class="ctrl-group">
+      <span>B2 delay — substitution (yr)</span>
+      <input type="range" id="b2d" min="3" max="14" step="1" value="9" oninput="run()">
+      <span class="ctrl-val" id="b2d-v">9</span>
+    </div>
+    <div class="ctrl-group">
+      <span>Reshoring invest. strength</span>
+      <input type="range" id="ri" min="1" max="10" step="1" value="4" oninput="run()">
+      <span class="ctrl-val" id="ri-v">4</span>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button onclick="preset('baseline')" id="btn-baseline" class="active">Baseline 2026</button>
+    <button onclick="preset('fast')" id="btn-fast">Fast policy response</button>
+    <button onclick="preset('escalate')" id="btn-escalate">Full escalation</button>
+    <button onclick="preset('deescalate')" id="btn-deescalate">De-escalation deal</button>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend section" style="margin-bottom:8px;">
+    <div class="leg"><div class="leg-swatch" style="background:#e24b4a;"></div>Material scarcity (stock)</div>
+    <div class="leg"><div class="leg-swatch" style="background:#e8a020;"></div>Spot price index</div>
+    <div class="leg"><div class="leg-swatch" style="background:#1D9E75;"></div>Western refining capacity</div>
+    <div class="leg"><div class="leg-swatch" style="background:#378ADD;height:0;border-top:2px dashed #378ADD;"></div>Substitute viability</div>
+  </div>
+
+  <!-- CHART -->
+  <div class="chart-wrap section" style="margin-bottom:16px;">
+    <canvas id="chart-main" height="320"></canvas>
+  </div>
+
+  <div id="insight-box" class="insight"></div>
+
+  <!-- STOCK & FLOW EXPLANATION -->
+  <div class="section" style="margin-top:32px;">
+    <h2>Stock & flow structure</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>The scarcity stock</h3>
+        <p>Material scarcity accumulates like water in a tank. <strong>Inflow:</strong> export control enforcement rate × severity — this grows non-linearly as China escalates (R1 loop). <strong>Outflow:</strong> Western refining capacity additions, which only appear after B1's 3–7 year delay.</p>
+        <p style="margin-top:8px;">The key insight: the stock can remain elevated for years after the initial trigger because the outflow is structurally slower than the inflow. This is not a market failure — it is a delay structure.</p>
+      </div>
+      <div class="card">
+        <h3>Why R1 wins the early race</h3>
+        <p>R1 (dominance reinforcer) compounds each period. B1 (price correction) fires once after a fixed delay. In the first B1-delay years, R1 runs unchecked. By the time B1 activates, scarcity has typically peaked 30–60% higher than it would have without the delay.</p>
+        <p style="margin-top:8px;"><strong>The investor implication:</strong> enter long positions at the start of R1 activation (when export controls are imposed). Exit when B1 shows early capacity inflection — typically 2–3 years before peak scarcity when capacity announcements begin to convert to output.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELAY TABLE -->
+  <div class="section">
+    <h2>Delay structure reference</h2>
+    <table class="node-table" style="background:var(--bg2);border-radius:var(--r2);">
+      <thead><tr><th>Material</th><th>B1 delay (refining build)</th><th>B2 delay (substitution)</th><th>Confidence</th><th>Current status</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--text);">Gallium</td><td>4–6 yr</td><td>7–12 yr (Ga₂O₃)</td><td style="color:var(--teal2);">≥90%</td><td style="color:var(--red2);">R1 active; B1 not yet fired</td></tr>
+        <tr><td style="color:var(--text);">REE refining</td><td>5–8 yr</td><td>8–12 yr</td><td style="color:var(--teal2);">≥90%</td><td style="color:var(--red2);">R1 active; B1 early stage</td></tr>
+        <tr><td style="color:var(--text);">Tungsten</td><td>3–5 yr</td><td>6–10 yr (Mo substitution)</td><td style="color:var(--teal2);">≥90%</td><td style="color:var(--amber2);">R1 active; B1 beginning</td></tr>
+        <tr><td style="color:var(--text);">Helium</td><td>2–4 yr (recycling)</td><td>N/A (no synthetic substitute)</td><td style="color:var(--teal2);">≥90%</td><td style="color:var(--red2);">R1 active (Ras Laffan 2026)</td></tr>
+        <tr><td style="color:var(--text);">PFAS</td><td>2–4 yr (alt. chemistry)</td><td>3–6 yr (full alt.)</td><td style="color:var(--amber2);">75%</td><td style="color:var(--amber2);">Transition forced by 3M exit</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+applyChartDefaults();
+
+const YEARS = 20, DT = 0.25;
+let chart;
+
+const PRESETS = {
+  baseline:   { ecs:7, b1d:5, b2d:9,  ri:4  },
+  fast:       { ecs:5, b1d:3, b2d:6,  ri:8  },
+  escalate:   { ecs:10, b1d:8, b2d:14, ri:2 },
+  deescalate: { ecs:2, b1d:4, b2d:8,  ri:6  },
+};
+
+function getP() {
+  const ids = ['ecs','b1d','b2d','ri'];
+  const p = {};
+  ids.forEach(id => {
+    p[id] = +document.getElementById(id).value;
+    document.getElementById(id+'-v').textContent = p[id];
+  });
+  return p;
+}
+
+function simulate(p) {
+  const steps = Math.round(YEARS / DT);
+  const b1Steps = Math.round(p.b1d / DT);
+  const b2Steps = Math.round(p.b2d / DT);
+
+  let scarcity = 20, westernCap = 10, subViability = 0;
+  let investHistory = new Array(b1Steps).fill(0);
+  let rdHistory = new Array(b2Steps).fill(0);
+
+  const tA=[], sA=[], pA=[], wA=[], vA=[];
+
+  for (let i = 0; i < steps; i++) {
+    const pain = scarcity * 0.8;
+    const invest = pain * p.ri * 0.12;
+    investHistory.push(invest); investHistory.shift();
+    const capInflow = investHistory[0] * 0.4;
+
+    const rdInvest = pain * 0.06;
+    rdHistory.push(rdInvest); rdHistory.shift();
+    const subInflow = rdHistory[0] * 0.25;
+
+    const controlInflow = p.ecs * (1 + 0.04 * (i * DT)) * 0.3;
+    const relief = westernCap * 0.18 + subViability * 0.12;
+    const dScarcity = controlInflow - relief;
+
+    const price = 30 + scarcity * 2.2 + Math.max(0, dScarcity) * 8;
+    westernCap = Math.min(100, westernCap + capInflow * DT);
+    subViability = Math.min(100, subViability + subInflow * DT);
+    scarcity = Math.max(0, scarcity + dScarcity * DT);
+
+    if (i % 4 === 0) {
+      tA.push(+(i * DT).toFixed(1));
+      sA.push(+scarcity.toFixed(1));
+      pA.push(+price.toFixed(1));
+      wA.push(+westernCap.toFixed(1));
+      vA.push(+subViability.toFixed(1));
+    }
+  }
+  return { tA, sA, pA, wA, vA };
+}
+
+function updateStats(d) {
+  const peakS = Math.max(...d.sA);
+  const peakT = d.tA[d.sA.indexOf(peakS)];
+  document.getElementById('s-peak').textContent = Math.round(peakS);
+  document.getElementById('s-peak-t').textContent = `year ${peakT}`;
+  document.getElementById('s-final').textContent = Math.round(d.sA[d.sA.length-1]);
+  document.getElementById('w-final').textContent = Math.round(d.wA[d.wA.length-1]);
+  document.getElementById('v-final').textContent = Math.round(d.vA[d.vA.length-1]);
+}
+
+function insightText(p, d) {
+  const peakS = Math.max(...d.sA);
+  const peakT = d.tA[d.sA.indexOf(peakS)];
+  const finalS = d.sA[d.sA.length-1];
+  const relief = finalS < peakS * 0.7;
+  const severity = peakS > 70 ? 'Overshoot is severe — structural crisis. Investor action: maximum long.' :
+                   peakS > 40 ? 'Moderate overshoot — policy window exists. Investor action: long with exit trigger watch.' :
+                                'Manageable — fast policy response contains the loop. Investor action: selective positioning.';
+  return `B1 delay ${p.b1d}yr | B2 delay ${p.b2d}yr → scarcity peaks at ${Math.round(peakS)} (year ${peakT}), ` +
+    `then ${relief ? 'partially resolves to ' + Math.round(finalS) + ' by yr 20' : 'remains elevated at ' + Math.round(finalS) + ' — balancing loops insufficient'}. ` +
+    `R1 runs ${Math.round(Math.min(p.b1d, p.b2d))} unchecked cycles before any correction fires. ${severity}`;
+}
+
+function run() {
+  const p = getP();
+  const d = simulate(p);
+  updateStats(d);
+  document.getElementById('insight-box').textContent = insightText(p, d);
+
+  const datasets = [
+    { label:'Scarcity', data:d.sA, borderColor:'#e24b4a', backgroundColor:'rgba(226,75,74,.06)', borderWidth:2, pointRadius:0, tension:0.3, fill:true, yAxisID:'y' },
+    { label:'Price',    data:d.pA, borderColor:'#e8a020', borderWidth:1.5, pointRadius:0, tension:0.3, yAxisID:'y2' },
+    { label:'W. refining', data:d.wA, borderColor:'#1D9E75', borderWidth:1.5, pointRadius:0, tension:0.3, yAxisID:'y' },
+    { label:'Sub. viability', data:d.vA, borderColor:'#378ADD', borderWidth:1.5, borderDash:[5,3], pointRadius:0, tension:0.3, yAxisID:'y' },
+  ];
+
+  if (chart) {
+    chart.data.labels = d.tA;
+    datasets.forEach((ds, i) => { chart.data.datasets[i].data = ds.data; });
+    chart.update('none');
+  } else {
+    chart = new Chart(document.getElementById('chart-main'), {
+      type: 'line',
+      data: { labels: d.tA, datasets },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: { duration:300 },
+        interaction: { mode:'index', intersect:false },
+        plugins: { legend:{ display:false }, tooltip:{ mode:'index' } },
+        scales: {
+          x: { grid:{ color:'rgba(37,43,56,.8)' }, ticks:{ maxTicksLimit:11 }, title:{ display:true, text:'Years from now', color:'#4a5166' } },
+          y: { grid:{ color:'rgba(37,43,56,.8)' }, min:0, max:110, title:{ display:true, text:'Index (0–100)', color:'#4a5166' } },
+          y2:{ position:'right', grid:{ display:false }, ticks:{ color:'#e8a020' }, title:{ display:true, text:'Price index', color:'#e8a020' }, min:0 },
+        }
+      }
+    });
+  }
+}
+
+function preset(name) {
+  const s = PRESETS[name];
+  Object.keys(s).forEach(k => { document.getElementById(k).value = s[k]; });
+  Object.keys(PRESETS).forEach(k => document.getElementById('btn-'+k).classList.remove('active'));
+  document.getElementById('btn-'+name).classList.add('active');
+  run();
+}
+
+run();
+</script>
+</body>
+</html>
