@@ -1,17 +1,14 @@
 # Semiconductor Ecosystem Choke-Points — System Dynamics Analysis
 
-A peer-review-grade, interactive system dynamics analysis of critical material dependencies, geopolitical feedback loops, and substitution timelines in the global semiconductor and high-performance computing supply chain.
+An interactive system dynamics analysis of critical material dependencies, geopolitical feedback loops, and substitution timelines in the global semiconductor and high-performance computing supply chain.
 
-**Built for the commodities investor. Zero build tools. Runs directly in browser.**
+**Static analaysis. Runs directly in browser.**
 
 ---
 
-## Live Demo
+## Check here
 
-Deploy to GitHub Pages: `Settings → Pages → Source: main branch / root`
-
-Or open `index.html` locally in any modern browser.
-
+https://sushds.github.io/semicon-sysdyn/index.html
 ---
 
 ## Modules
